@@ -4,11 +4,12 @@ import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../services/api.service';
 import { MessageService } from '../../services/message.service';
 import { MessageComponent } from '../message/message.component';
+import { LiensComponent, Cible } from '../liens/liens.component';
 
 @Component({
   selector: 'app-personnage',
   standalone: true,
-  imports: [CommonModule, FormsModule, MessageComponent],
+  imports: [CommonModule, FormsModule, MessageComponent, LiensComponent],
   templateUrl: './personnage.component.html',
   styleUrl: './personnage.component.css'
 })
@@ -202,4 +203,22 @@ export class PersonnageComponent implements OnInit {
     );
   }
 
+
+  // Construit la liste des cibles disponibles pour les liens d'un personnage
+  ciblesPourLiens(): Cible[] {
+    const u = this.univers();
+    if (!u) return [];
+    const cibles: Cible[] = [];
+
+    (u.listePersonnages || []).forEach((p: any) =>
+      cibles.push({ id: p.id, type: 'PERSONNAGE', nom: (p.prenom + ' ' + p.nom).trim() }));
+
+    (u.listeLieux || []).forEach((l: any) =>
+      cibles.push({ id: l.id, type: 'LIEUX', nom: (l.nom && l.nom[0]) || '?' }));
+
+    (u.listeEvenements || []).forEach((e: any) =>
+      cibles.push({ id: e.id, type: 'EVENEMENT', nom: e.titre || '?' }));
+
+    return cibles;
+  }
 }

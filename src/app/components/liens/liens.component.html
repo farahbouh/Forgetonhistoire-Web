@@ -1,0 +1,73 @@
+<div class="liens">
+  <h5>Liens ({{ liens()?.length || 0 }})</h5>
+
+  <div *ngIf="liens()?.length === 0" class="vide">
+    Aucun lien pour l'instant.
+  </div>
+
+  <ul *ngIf="liens()?.length">
+    <li *ngFor="let l of liens()">
+      <span class="badge">{{ l.cibleType }}</span>
+      <span class="nom">{{ l.cibleNom }}</span>
+      <span *ngIf="l.types && l.types.length" class="type">[{{ l.types.join(', ') }}]</span>
+      <button type="button" class="btn-suppr" (click)="supprimer(l)">Supprimer</button>
+    </li>
+  </ul>
+
+  <div class="ajout">
+    <select [(ngModel)]="selection">
+      <option value="">— Cible —</option>
+      <option *ngFor="let c of ciblesFiltrees()" [value]="c.type + ':' + c.id">
+        [{{ c.type }}] {{ c.nom }}
+      </option>
+    </select>
+    <input list="lien-types" [(ngModel)]="typeChoisi" placeholder="Type (optionnel)" />
+    <datalist id="lien-types">
+      <option value="Grand-père"></option>
+      <option value="Grand-mère"></option>
+      <option value="Père"></option>
+      <option value="Mère"></option>
+      <option value="Frère"></option>
+      <option value="Sœur"></option>
+      <option value="Oncle"></option>
+      <option value="Tante"></option>
+      <option value="Cousin"></option>
+      <option value="Cousine"></option>
+      <option value="Fils"></option>
+      <option value="Fille"></option>
+      <option value="Petit-fils"></option>
+      <option value="Petite-fille"></option>
+      <option value="Neveu"></option>
+      <option value="Nièce"></option>
+      <option value="Ami"></option>
+      <option value="Amie"></option>
+      <option value="Meilleur ami"></option>
+      <option value="Ennemi"></option>
+      <option value="Rival"></option>
+      <option value="Allié"></option>
+      <option value="Compagnon"></option>
+      <option value="Mentor"></option>
+      <option value="Élève"></option>
+      <option value="Professeur"></option>
+      <option value="Chef"></option>
+      <option value="Subordonné"></option>
+      <option value="Serviteur"></option>
+      <option value="Maître"></option>
+      <option value="Époux"></option>
+      <option value="Épouse"></option>
+      <option value="Amant"></option>
+      <option value="Amante"></option>
+      <option value="Fiancé"></option>
+      <option value="Fiancée"></option>
+      <option value="Connaissance"></option>
+      <option value="Protecteur"></option>
+      <option value="Protégé"></option>
+      <option value="Originaire de"></option>
+      <option value="Capitale de"></option>
+      <option value="Fondateur de"></option>
+      <option value="Participe à"></option>
+      <option value="Créé par"></option>
+    </datalist>
+    <button type="button" (click)="ajouter()" [disabled]="!selection">Ajouter</button>
+  </div>
+</div>

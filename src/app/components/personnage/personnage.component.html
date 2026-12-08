@@ -19,6 +19,13 @@
       </span>
     </div>
 
+      <!-- Liens de ce personnage -->
+      <app-liens
+        sourceType="PERSONNAGE"
+        [sourceId]="p.id"
+        [ciblesDisponibles]="ciblesPourLiens()">
+      </app-liens>
+
     <!-- TEST VIVANT / MORT A UNE ANNEE DONNEE -->
     <div class="test-vivant">
       <label>Vivant en l'an :</label>
