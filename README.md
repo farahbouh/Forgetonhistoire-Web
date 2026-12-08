@@ -66,6 +66,12 @@ Le projet est réparti sur deux dépôts :
 - [x] Afficher l'âge au décès à côté de la date de décès
 - [x] Supprimer un personnage
 
+### Liens
+
+- [x] Relier personnages, lieux et événements entre eux
+- [x] Ajouter plusieurs types par lien (famille, amitié, mentor…), max 5 par cible
+- [x] Supprimer un lien avec confirmation
+
 ### Cohérence des données
 
 La logique de cohérence est géré par l'[API Java](https://github.com/farahbouh/Forgetonhistoire) et l'interface la rend seulement visible :
@@ -100,7 +106,6 @@ La logique de cohérence est géré par l'[API Java](https://github.com/farahbou
 
 **Liens**
 
-- [ ] Relier personnages, lieux et événements entre eux
 
 **Temps**
 
